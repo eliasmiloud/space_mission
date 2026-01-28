@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:9.5.0
+    container_name: space_missions_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: pippo
+      MYSQL_DATABASE: space_missions
+    ports:
+      - 3309:3306
+    volumes:
+      - space_missions_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      - PMA_ARBITRARY=1
+
+volumes:
+  space_missions_data:
